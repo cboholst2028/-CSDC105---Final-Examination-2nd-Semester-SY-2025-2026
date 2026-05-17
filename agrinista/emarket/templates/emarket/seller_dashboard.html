@@ -1,0 +1,250 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Agrinista E-Market - Vendor Dashboard</title>
+    
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+    
+    <style>
+        body {
+            background-color: #fcfcfc;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            margin: 0;
+            padding-bottom: 80px;
+        }
+
+        /* 1. HEADER SECTION */
+        .header-container {
+            padding: 15px 30px;
+            background-color: #ffffff;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.03);
+            border-bottom: 1px solid #eaeaea;
+        }
+
+        .brand-logo {
+            display: inline-block;
+            min-width: 150px; 
+            min-height: 35px;
+        }
+
+        .brand-logo img {
+            height: 35px;
+            width: auto;
+            object-fit: contain;
+        }
+
+        .search-box {
+            display: flex;
+            align-items: center;
+            border: 1px solid #000000;
+            border-radius: 0;
+            background-color: #fff;
+            overflow: hidden;
+            height: 38px;
+            width: 100%;
+            max-width: 300px;
+        }
+        .search-box input {
+            border: none;
+            padding: 5px 15px;
+            outline: none;
+            box-shadow: none;
+            width: 100%;
+        }
+        .search-box button {
+            background: transparent;
+            border: none;
+            border-left: 1px solid #000000;
+            padding: 0 15px;
+            color: #000000;
+        }
+
+        .profile-section {
+            font-weight: 600;
+            color: #212529;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            text-transform: uppercase;
+            font-size: 0.85rem;
+            letter-spacing: 0.5px;
+        }
+        .profile-icon {
+            font-size: 2rem;
+            color: #000000;
+        }
+
+        .btn-check-orders {
+            background-color: #c94a38;
+            color: #ffffff;
+            font-weight: 600;
+            border: none;
+            border-radius: 20px;
+            padding: 8px 25px;
+            font-size: 0.95rem;
+            box-shadow: 0 4px 12px rgba(199, 74, 56, 0.25);
+            transition: all 0.2s ease-in-out;
+        }
+        .btn-check-orders:hover {
+            background-color: #b03f2e;
+            color: #ffffff;
+            transform: translateY(-2px);
+            box-shadow: 0 6px 15px rgba(199, 74, 56, 0.35);
+        }
+
+        /* NEW: PROFESSIONAL DASHBOARD SUB-HEADER */
+        .dashboard-welcome {
+            border-bottom: 2px solid #000000;
+            padding-bottom: 12px;
+        }
+        .dashboard-welcome h2 {
+            font-weight: 700;
+            font-size: 1.6rem;
+            color: #111111;
+            margin: 0;
+        }
+        .dashboard-welcome p {
+            font-size: 0.95rem;
+            color: #555555;
+            margin: 4px 0 0 0;
+        }
+
+        /* 2. VENDOR DASHBOARD / FUNCTIONAL BUTTON CARDS */
+        .btn-add-card {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background-color: #ffffff;
+            border: 2px solid #000000; 
+            height: 250px;
+            width: 100%;
+            max-width: 270px;
+            margin: 0 auto;
+            padding: 15px;
+            transition: all 0.25s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+        
+        .btn-add-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 20px rgba(0,0,0,0.06);
+            background-color: #fafafa;
+        }
+
+        .btn-add-card:active {
+            transform: translateY(-1px);
+            background-color: #f1f3f5;
+        }
+
+        .inner-label {
+            border: 2px solid #000000; 
+            border-radius: 8px; 
+            padding: 10px 24px;
+            font-size: 0.95rem;
+            font-weight: 600;
+            color: #000000; 
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            pointer-events: none;
+            background-color: #ffffff;
+        }
+        
+        .plus-sign {
+            color: #000000; 
+            font-weight: 700;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container-fluid header-container mb-5">
+        <div class="row align-items-center">
+            
+            <div class="col-12 col-md-3 text-start mb-3 mb-md-0">
+                <a href="/" class="brand-logo">
+                    <img src="{% static 'images/agrinista-logo.png' %}" alt="Agrinista Logo" onerror="this.onerror=null; this.src='https://via.placeholder.com/150x35?text=Agrinista+Logo';">
+                </a>
+            </div>
+
+            <div class="col-12 col-md-9 d-flex flex-wrap justify-content-md-end justify-content-center align-items-center gap-4">
+                
+                <div class="d-flex align-items-center gap-2 flex-grow-1 flex-md-grow-0 justify-content-center">
+                    <span class="text-secondary text-uppercase small fw-bold tracking-wider" style="font-size: 0.8rem; letter-spacing: 0.5px;">Search</span>
+                    <div class="search-box">
+                        <input type="text" placeholder="">
+                        <button type="button"><i class="bi bi-search"></i></button>
+                    </div>
+                </div>
+
+                <div class="profile-section">
+                    <i class="bi bi-person-circle profile-icon"></i>
+                    <span class="d-none d-sm-inline">Username</span>
+                </div>
+
+                <div>
+                    <a href="{% url 'seller_order' %}" class="btn btn-check-orders">Check Orders</a>
+                </div>
+
+            </div>
+        </div>
+    </div>
+
+    <div class="container">
+        
+        <div class="row mb-4">
+            <div class="col-12">
+                <div class="dashboard-welcome d-flex justify-content-between align-items-end">
+                    <div>
+                        <h2>Vendor Management</h2>
+                        <p>Update your store and add new items here.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="row row-cols-1 row-cols-sm-2 row-cols-md-3 row-cols-lg-4 g-4 justify-content-center mt-2">
+            
+            <div class="col">
+                <a href="{% url 'seller_add' %}" class="btn btn-add-card" onclick="console.log('Add Item 1 Clicked')">
+                    <div class="inner-label">
+                        <span class="plus-sign">+</span> Add Item
+                    </div>
+                </a>
+            </div>
+
+            <div class="col">
+                <a href="{% url 'seller_add' %}" class="btn btn-add-card" onclick="console.log('Add Item 2 Clicked')">
+                    <div class="inner-label">
+                        <span class="plus-sign">+</span> Add Item
+                    </div>
+                </a>
+            </div>
+
+            <div class="col">
+                <a href="{% url 'seller_add' %}" class="btn btn-add-card" onclick="console.log('Add Item 3 Clicked')">
+                    <div class="inner-label">
+                        <span class="plus-sign">+</span> Add Item
+                    </div>
+                </a>
+            </div>
+
+            <div class="col">
+                <a href="{% url 'seller_add' %}" class="btn btn-add-card" onclick="console.log('Add Item 4 Clicked')">
+                    <div class="inner-label">
+                        <span class="plus-sign">+</span> Add Item
+                    </div>
+                </a>
+            </div>
+
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

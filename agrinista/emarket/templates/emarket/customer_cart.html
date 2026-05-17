@@ -1,0 +1,591 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Agrinista E-Market - Shopping Cart</title>
+    
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+    
+    <style>
+        body {
+            background-color: #f8f9fa;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            margin: 0;
+            padding-bottom: 80px;
+        }
+
+        /* 1. HEADER SECTION */
+        .header-container {
+            padding: 15px 30px;
+            background-color: #ffffff;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.03);
+        }
+
+        .brand-logo {
+            max-height: 75px;
+            width: auto;
+            object-fit: contain;
+            display: inline-block;
+        }
+
+        .cart-title-area {
+            color: #1c5c34; /* Agrinista Green */
+            font-size: 1.5rem;
+            font-weight: 700;
+        }
+
+        .profile-section {
+            font-weight: 500;
+            color: #333333;
+        }
+        .profile-icon {
+            font-size: 2.2rem;
+            color: #000000;
+        }
+
+        /* 2. CART STYLES */
+        .cart-wrapper-card {
+            background-color: #ffffff;
+            border: none;
+            border-radius: 16px;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.02);
+        }
+
+        .table th {
+            font-weight: 600;
+            color: #6c757d;
+            border-bottom: 2px solid #f1f3f5;
+        }
+
+        .table td {
+            vertical-align: middle;
+            padding: 20px 12px;
+        }
+
+        .cart-item-img-frame {
+            border: 1px solid #e0e0e0;
+            padding: 4px;
+            background-color: #ffffff;
+            display: inline-block;
+            border-radius: 8px;
+        }
+
+        .cart-item-img {
+            width: 70px;
+            height: 70px;
+            object-fit: contain;
+        }
+
+        .item-vendor {
+            font-size: 0.85rem;
+            color: #6c757d;
+            margin-bottom: 2px;
+        }
+
+        .item-title {
+            font-weight: 600;
+            font-size: 1.1rem;
+            color: #000000;
+            margin: 0;
+        }
+
+        /* Quantity Selector Configuration */
+        .quantity-control {
+            max-width: 140px;
+            border: 1px solid #ced4da;
+            border-radius: 20px;
+            overflow: hidden;
+            background-color: #ffffff;
+        }
+        .quantity-control .btn {
+            border: none;
+            background: transparent;
+            padding: 6px 14px;
+            font-weight: bold;
+        }
+        .quantity-control .btn:hover {
+            background-color: #f8f9fa;
+        }
+        .quantity-control input {
+            border: none;
+            text-align: center;
+            font-weight: 600;
+            width: 55px;
+            background: transparent;
+        }
+        .quantity-control input:focus {
+            outline: none;
+        }
+
+        .btn-remove {
+            color: #dc2626;
+            background: none;
+            border: none;
+            font-size: 1.2rem;
+            transition: color 0.2s;
+        }
+        .btn-remove:hover {
+            color: #b91c1c;
+        }
+
+        /* 3. SUMMARY CARD & PICKUP STYLES */
+        .summary-card {
+            border: none;
+            border-radius: 16px;
+            background-color: #ffffff;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.02);
+        }
+
+        .summary-title {
+            font-size: 1.25rem;
+            font-weight: 700;
+            color: #1c5c34;
+            border-bottom: 2px solid #f1f3f5;
+            padding-bottom: 12px;
+        }
+
+        .pickup-label {
+            font-size: 0.9rem;
+            font-weight: 600;
+            color: #495057;
+            margin-bottom: 5px;
+        }
+        .pickup-input {
+            border: 1px solid #ced4da;
+            border-radius: 8px;
+            padding: 8px 12px;
+            font-size: 0.95rem;
+            color: #212529;
+            background-color: #f8f9fa;
+        }
+        .pickup-input:focus {
+            border-color: #1c5c34;
+            box-shadow: 0 0 0 0.2rem rgba(28, 92, 52, 0.15);
+            background-color: #ffffff;
+        }
+
+        .btn-checkout {
+            background-color: #cda93c; /* Agrinista Gold */
+            color: #ffffff;
+            font-weight: 600;
+            font-size: 1.1rem;
+            border: none;
+            border-radius: 25px;
+            padding: 10px 20px;
+            transition: background-color 0.2s ease;
+        }
+        .btn-checkout:hover {
+            background-color: #b39230;
+            color: #ffffff;
+        }
+
+        .btn-continue-shopping {
+            color: #1c5c34;
+            text-decoration: none;
+            font-weight: 500;
+            display: inline-flex;
+            align-items: center;
+            gap: 5px;
+        }
+        .btn-continue-shopping:hover {
+            text-decoration: underline;
+        }
+
+        /* 4. TRACK ORDER STATUS STYLES */
+        .status-badge {
+            font-size: 0.85rem;
+            font-weight: 600;
+            padding: 6px 14px;
+            border-radius: 20px;
+            display: inline-block;
+        }
+        .badge-pending {
+            background-color: #fff3cd;
+            color: #856404;
+        }
+        .badge-confirmed {
+            background-color: #cce5ff;
+            color: #004085;
+        }
+        .badge-ready {
+            background-color: #d4edda;
+            color: #155724;
+        }
+        .badge-done {
+            background-color: #e2e3e5;
+            color: #383d41;
+        }
+        .badge-not-available {
+            background-color: #f8d7da;
+            color: #721c24;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container-fluid header-container mb-4">
+        <div class="row align-items-center">
+            
+            <div class="col-6 col-md-3 text-start">
+                <a href="/">
+                    <img src="{% static 'images/agrinista-logo.png' %}" alt="Agrinista E-Market" class="brand-logo">
+                </a>
+            </div>
+
+            <div class="col-md-6 d-none d-md-block text-center">
+                <span class="cart-title-area"><i class="bi bi-cart3 me-2"></i>My Shopping Cart</span>
+            </div>
+
+            <div class="col-6 col-md-3 text-end">
+                <div class="d-flex align-items-center justify-content-end gap-2 profile-section">
+                    <i class="bi bi-person-circle profile-icon"></i>
+                    <span class="d-none d-sm-inline">Username</span>
+                </div>
+            </div>
+
+        </div>
+    </div>
+
+    <div class="container mt-4">
+        
+        <h4 class="d-block d-md-none fw-bold mb-4 text-center" style="color: #1c5c34;">
+            <i class="bi bi-cart3 me-2"></i>My Shopping Cart
+        </h4>
+
+        <div class="row g-4">
+            
+            <div class="col-12 col-lg-8">
+                <div class="card cart-wrapper-card p-3 p-md-4">
+                    <div class="table-responsive">
+                        <table class="table align-middle">
+                            <thead>
+                                <tr>
+                                    <th scope="col" style="min-width: 250px;">Product</th>
+                                    <th scope="col" class="text-center">Price</th>
+                                    <th scope="col" class="text-center">Quantity</th>
+                                    <th scope="col" class="text-center">Total</th>
+                                    <th scope="col"></th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                
+                                <tr class="cart-item-row" data-item-name="Tomato" data-unit-type="kilo" data-price="140" data-decimal-val="1">
+                                    <td>
+                                        <div class="d-flex align-items-center gap-3">
+                                            <div class="cart-item-img-frame">
+                                                <img src="{% static 'images/tomato.jpg' %}" alt="Tomato" class="cart-item-img" onerror="this.src='https://via.placeholder.com/70x70?text=Tomato'">
+                                            </div>
+                                            <div>
+                                                <div class="item-vendor">Vendor: Aling Berta</div>
+                                                <h5 class="item-title">Item: Tomato</h5>
+                                            </div>
+                                        </div>
+                                    </td>
+                                    <td class="text-center fw-medium">₱140</td>
+                                    <td class="text-center">
+                                        <div class="d-flex justify-content-center">
+                                            <div class="d-flex align-items-center quantity-control">
+                                                <button class="btn btn-sm" type="button" onclick="changeQty(this, -1)">-</button>
+                                                <input type="text" class="qty-display-input" value="1" readonly>
+                                                <button class="btn btn-sm" type="button" onclick="changeQty(this, 1)">+</button>
+                                            </div>
+                                        </div>
+                                        <span class="text-muted small unit-label">per kilo</span>
+                                    </td>
+                                    <td class="text-center fw-bold text-dark item-row-total">₱140</td>
+                                    <td class="text-end">
+                                        <button class="btn-remove" title="Remove Item" type="button" onclick="this.closest('tr').remove(); calculateGrandTotal();">
+                                            <i class="bi bi-trash3"></i>
+                                        </button>
+                                    </td>
+                                </tr>
+
+                                <tr class="cart-item-row" data-item-name="Melon" data-unit-type="piece" data-price="45" data-decimal-val="1">
+                                    <td>
+                                        <div class="d-flex align-items-center gap-3">
+                                            <div class="cart-item-img-frame">
+                                                <img src="{% static 'images/melon.jpg' %}" alt="Melon" class="cart-item-img" onerror="this.src='https://via.placeholder.com/70x70?text=Melon'">
+                                            </div>
+                                            <div>
+                                                <div class="item-vendor">Vendor: Mang Juan</div>
+                                                <h5 class="item-title">Item: Melon</h5>
+                                            </div>
+                                        </div>
+                                    </td>
+                                    <td class="text-center fw-medium">₱45</td>
+                                    <td class="text-center">
+                                        <div class="d-flex justify-content-center">
+                                            <div class="d-flex align-items-center quantity-control">
+                                                <button class="btn btn-sm" type="button" onclick="changeQty(this, -1)">-</button>
+                                                <input type="text" class="qty-display-input" value="1" readonly>
+                                                <button class="btn btn-sm" type="button" onclick="changeQty(this, 1)">+</button>
+                                            </div>
+                                        </div>
+                                        <span class="text-muted small unit-label">per piece</span>
+                                    </td>
+                                    <td class="text-center fw-bold text-dark item-row-total">₱45</td>
+                                    <td class="text-end">
+                                        <button class="btn-remove" title="Remove Item" type="button" onclick="this.closest('tr').remove(); calculateGrandTotal();">
+                                            <i class="bi bi-trash3"></i>
+                                        </button>
+                                    </td>
+                                </tr>
+
+                            </tbody>
+                        </table>
+                    </div>
+
+                    <div class="mt-4 border-top pt-3 text-start">
+                        <a href="{% url 'customer' %}">
+                            <i class="bi bi-arrow-left"></i> Continue Shopping
+                        </a>
+                    </div>
+                </div>
+            </div>
+
+            <div class="col-12 col-lg-4">
+                <div class="card summary-card p-4">
+                    <h4 class="summary-title mb-4">Order Summary</h4>
+                    
+                    <div class="d-flex justify-content-between mb-4 text-secondary">
+                        <span>Items Subtotal</span>
+                        <span id="summary-subtotal" class="fw-medium text-dark">₱185.00</span>
+                    </div>
+                    
+                    <div class="mb-3">
+                        <label for="pickup-date" class="pickup-label">
+                            <i class="bi bi-calendar-event me-1 text-success"></i> Pick-up Date
+                        </label>
+                        <input type="date" id="pickup-date" name="pickup_date" class="form-control pickup-input" required>
+                    </div>
+
+                    <div class="mb-4">
+                        <label for="pickup-time" class="pickup-label">
+                            <i class="bi bi-clock me-1 text-success"></i> Pick-up Time
+                        </label>
+                        <input type="time" id="pickup-time" name="pickup_time" class="form-control pickup-input" required>
+                    </div>
+                    
+                    <hr class="my-3">
+
+                    <div class="d-flex justify-content-between align-items-center mb-4">
+                        <span class="fw-bold text-dark fs-5">TOTAL:</span>
+                        <span id="summary-total" class="fw-bold fs-4" style="color: #1c5c34;">₱185.00</span>
+                    </div>
+
+                    <button class="btn btn-checkout w-100 py-2.5 shadow-sm mb-2" type="button" onclick="validateAndSubmit()">
+                        PLACE ORDER <i class="bi bi-arrow-right ms-1"></i>
+                    </button>
+                </div>
+            </div>
+
+        </div>
+
+        <div class="row mt-5">
+            <div class="col-12">
+                <div class="card cart-wrapper-card p-4">
+                    <h4 class="fw-bold mb-4" style="color: #1c5c34;">
+                        <i class="bi bi-clock-history me-2"></i>My Placed Orders & Status
+                    </h4>
+                    
+                    <div class="table-responsive">
+                        <table class="table table-hover align-middle">
+                            <thead class="table-light">
+                                <tr>
+                                    <th scope="col">Order ID</th>
+                                    <th scope="col">Items Ordered</th>
+                                    <th scope="col">Pick-up Schedule</th>
+                                    <th scope="col" class="text-center">Total Amount</th>
+                                    <th scope="col" class="text-center">Status</th>
+                                </tr>
+                            </thead>
+                            <tbody id="order-status-logs">
+                                <tr>
+                                    <td><strong class="text-secondary">#AG-5501</strong></td>
+                                    <td>1 Kilo Potato, 2x Lettuce</td>
+                                    <td>May 19, 2026 at 08:00 AM</td>
+                                    <td class="text-center fw-semibold text-dark">₱195.00</td>
+                                    <td class="text-center">
+                                        <span class="status-badge badge-pending">
+                                            <i class="bi bi-hourglass-split me-1"></i> Pending
+                                        </span>
+                                    </td>
+                                </tr>
+                                
+                                <tr>
+                                    <td><strong class="text-secondary">#AG-9602</strong></td>
+                                    <td>4x Cabbage, 1 Kilo Onion</td>
+                                    <td>May 18, 2026 at 11:00 AM</td>
+                                    <td class="text-center fw-semibold text-dark">₱210.00</td>
+                                    <td class="text-center">
+                                        <span class="status-badge badge-confirmed">
+                                            <i class="bi bi-check2-circle me-1"></i> Confirmed
+                                        </span>
+                                    </td>
+                                </tr>
+
+                                <tr>
+                                    <td><strong class="text-secondary">#AG-3341</strong></td>
+                                    <td>2 Kilo Carrots, 1x Watermelon</td>
+                                    <td>May 17, 2026 at 03:30 PM</td>
+                                    <td class="text-center fw-semibold text-dark">₱340.00</td>
+                                    <td class="text-center">
+                                        <span class="status-badge badge-ready">
+                                            <i class="bi bi-bag-check me-1"></i> Ready for Pick-up
+                                        </span>
+                                    </td>
+                                </tr>
+
+                                <tr>
+                                    <td><strong class="text-secondary">#AG-9824</strong></td>
+                                    <td>1x Melon, 2 Kilo Tomato</td>
+                                    <td>May 15, 2026 at 09:30 AM</td>
+                                    <td class="text-center fw-semibold text-dark">₱325.00</td>
+                                    <td class="text-center">
+                                        <span class="status-badge badge-done">
+                                            <i class="bi bi-check-all me-1"></i> Done
+                                        </span>
+                                    </td>
+                                </tr>
+
+                                <tr>
+                                    <td><strong class="text-secondary">#AG-9711</strong></td>
+                                    <td>3 Kilo Mango</td>
+                                    <td>May 14, 2026 at 02:00 PM</td>
+                                    <td class="text-center fw-semibold text-dark">₱180.00</td>
+                                    <td class="text-center">
+                                        <span class="status-badge badge-not-available">
+                                            <i class="bi bi-exclamation-triangle me-1"></i> Not Available
+                                        </span>
+                                    </td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+
+                </div>
+            </div>
+        </div>
+
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+
+    <script>
+        document.getElementById('pickup-date').valueAsDate = new Date();
+
+        function formatFractionText(val) {
+            if (val <= 0) return "0";
+            
+            let integerPart = Math.floor(val);
+            let decimalPart = val - integerPart;
+            let fractionStr = "";
+
+            if (decimalPart === 0.25) fractionStr = "1/4";
+            else if (decimalPart === 0.5) fractionStr = "1/2";
+            else if (decimalPart === 0.75) fractionStr = "3/4";
+
+            if (integerPart > 0) {
+                return fractionStr ? `${integerPart} ${fractionStr}` : `${integerPart}`;
+            } else {
+                return fractionStr ? fractionStr : "0";
+            }
+        }
+
+        function changeQty(buttonElement, direction) {
+            const row = buttonElement.closest('.cart-item-row');
+            const unitType = row.getAttribute('data-unit-type');
+            const price = parseFloat(row.getAttribute('data-price'));
+            let currentDecimal = parseFloat(row.getAttribute('data-decimal-val'));
+
+            if (unitType === 'kilo') {
+                currentDecimal += (direction * 0.25);
+                if (currentDecimal < 0.25) currentDecimal = 0.25;
+            } else {
+                currentDecimal += direction;
+                if (currentDecimal < 1) currentDecimal = 1;
+            }
+
+            row.setAttribute('data-decimal-val', currentDecimal);
+
+            const inputField = row.querySelector('.qty-display-input');
+            if (unitType === 'kilo') {
+                inputField.value = formatFractionText(currentDecimal);
+            } else {
+                inputField.value = currentDecimal;
+            }
+
+            const rowTotalElement = row.querySelector('.item-row-total');
+            const rowTotalCost = price * currentDecimal;
+            rowTotalElement.innerText = '₱' + Math.round(rowTotalCost);
+
+            calculateGrandTotal();
+        }
+
+        function calculateGrandTotal() {
+            let grandTotal = 0;
+            const allRows = document.querySelectorAll('.cart-item-row');
+            
+            allRows.forEach(row => {
+                const price = parseFloat(row.getAttribute('data-price'));
+                const decimalVal = parseFloat(row.getAttribute('data-decimal-val'));
+                grandTotal += (price * decimalVal);
+            });
+
+            document.getElementById('summary-subtotal').innerText = '₱' + grandTotal.toFixed(2);
+            document.getElementById('summary-total').innerText = '₱' + grandTotal.toFixed(2);
+            return grandTotal;
+        }
+
+        /* PIPELINE ENGINE WITH STATUS APPENDER */
+        function validateAndSubmit() {
+            const dateInput = document.getElementById('pickup-date').value;
+            const timeInput = document.getElementById('pickup-time').value;
+            const allRows = document.querySelectorAll('.cart-item-row');
+
+            if (allRows.length === 0) {
+                alert("Your shopping cart is empty.");
+                return;
+            }
+
+            if (!dateInput || !timeInput) {
+                alert("Please select both a valid Date and Time for your pick-up before proceeding.");
+                return;
+            }
+
+            let itemSummaryList = [];
+            allRows.forEach(row => {
+                const name = row.getAttribute('data-item-name');
+                const qty = row.querySelector('.qty-display-input').value;
+                const unit = row.getAttribute('data-unit-type');
+                itemSummaryList.push(`${qty} ${unit}${(parseFloat(qty) > 1 && unit === 'piece') ? 's' : ''} ${name}`);
+            });
+
+            const finalBillAmount = calculateGrandTotal();
+            const logTableBody = document.getElementById('order-status-logs');
+            const generatedOrderID = Math.floor(1000 + Math.random() * 9000);
+
+            // Bawat pag-click ng "Place Order", magdadagdag ito ng live entry na naka-MARK bilang "Pending"
+            const newRowMarkup = `
+                <tr>
+                    <td><strong class="text-success">#AG-${generatedOrderID}</strong></td>
+                    <td>${itemSummaryList.join(', ')}</td>
+                    <td>${dateInput} at ${timeInput}</td>
+                    <td class="text-center fw-semibold text-dark">₱${finalBillAmount.toFixed(2)}</td>
+                    <td class="text-center">
+                        <span class="status-badge badge-pending">
+                            <i class="bi bi-hourglass-split me-1"></i> Pending
+                        </span>
+                    </td>
+                </tr>
+            `;
+
+            logTableBody.insertAdjacentHTML('afterbegin', newRowMarkup);
+            alert(`Order successfully processed!\nTracking ID: #AG-${generatedOrderID}\nStatus: Pending (Awaiting confirmation)`);
+        }
+    </script>
+</body>
+</html>

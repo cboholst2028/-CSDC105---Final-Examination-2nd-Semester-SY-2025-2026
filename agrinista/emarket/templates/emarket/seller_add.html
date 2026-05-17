@@ -1,0 +1,382 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Agrinista E-Market - Add Item</title>
+    
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+    
+    <style>
+        body {
+            background-color: #fcfcfc;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            margin: 0;
+            padding-bottom: 80px;
+        }
+
+        /* 1. HEADER SECTION */
+        .header-container {
+            padding: 15px 30px;
+            background-color: #ffffff;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.03);
+            border-bottom: 1px solid #eaeaea;
+        }
+
+        .brand-logo {
+            display: inline-block;
+            min-width: 150px; 
+            min-height: 35px;
+        }
+
+        .brand-logo img {
+            height: 35px;
+            width: auto;
+            object-fit: contain;
+        }
+
+        .profile-section {
+            font-weight: 600;
+            color: #212529;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            text-transform: uppercase;
+            font-size: 0.85rem;
+            letter-spacing: 0.5px;
+        }
+        .profile-icon {
+            font-size: 2rem;
+            color: #000000;
+        }
+
+        /* 2. FORM BOX & DESIGN MATCH */
+        .form-welcome-title {
+            border-bottom: 2px solid #000000;
+            padding-bottom: 12px;
+            margin-bottom: 35px;
+        }
+        .form-welcome-title h2 {
+            font-weight: 700;
+            font-size: 1.6rem;
+            color: #111111;
+            margin: 0;
+        }
+
+        /* Image Upload Box Container */
+        .image-upload-container {
+            border: 2px solid #000000;
+            height: 320px;
+            width: 100%;
+            max-width: 320px;
+            background-color: #ffffff;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+            margin: 0 auto;
+        }
+
+        .btn-upload-trigger {
+            border: 2px solid #000000;
+            border-radius: 8px;
+            padding: 10px 24px;
+            font-size: 0.95rem;
+            font-weight: 600;
+            color: #000000;
+            background-color: #ffffff;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            transition: all 0.2s ease-in-out;
+        }
+        .image-upload-container:hover .btn-upload-trigger {
+            background-color: #fafafa;
+            transform: scale(1.02);
+        }
+
+        /* Clean Inputs aligned to original style */
+        .custom-form-label {
+            font-weight: 600;
+            font-size: 1rem;
+            color: #000000;
+            margin-bottom: 6px;
+        }
+
+        .custom-input {
+            border: 2px solid #000000 !important;
+            border-radius: 0 !important;
+            height: 45px;
+            font-size: 1rem;
+            padding: 10px 15px;
+            background-color: #ffffff;
+        }
+        .custom-input:focus {
+            box-shadow: none;
+            background-color: #fff;
+            border-color: #000000;
+        }
+
+        /* CUSTOM STYLES FOR GREEN TOGGLE BUTTONS */
+        .unit-btn-group {
+            width: 100%;
+            gap: 12px;
+        }
+
+        .unit-btn-group .btn-outline-success {
+            border: 2px solid #2e7d32;
+            border-radius: 0 !important; 
+            height: 45px;
+            font-weight: 600;
+            font-size: 1rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background-color: #ffffff;
+            color: #2e7d32;
+            transition: all 0.2s ease;
+        }
+
+        .unit-btn-group .btn-outline-success:hover {
+            background-color: #e8f5e9;
+            color: #2e7d32;
+            border-color: #2e7d32;
+        }
+
+        .unit-btn-group .btn-check:checked + .btn-outline-success {
+            background-color: #2e7d32 !important;
+            border-color: #2e7d32 !important;
+            color: #ffffff !important;
+        }
+
+        /* MAIN GREEN SUBMIT BUTTON (+ ADD ITEM) */
+        .btn-submit-item {
+            background-color: #ffffff;
+            color: #2e7d32;
+            font-weight: 700;
+            border: 2px solid #2e7d32;
+            border-radius: 8px;
+            padding: 12px 30px;
+            font-size: 1rem;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            transition: all 0.2s ease-in-out;
+            width: auto;
+        }
+        
+        .btn-submit-item:hover {
+            background-color: #2e7d32;
+            color: #ffffff;
+        }
+        
+        /* 3. POP-UP MODAL IMAGES SELECTION DESIGN */
+        .modal-content {
+            border: 3px solid #000000;
+            border-radius: 0px;
+        }
+        .modal-header {
+            border-bottom: 2px solid #000000;
+            background-color: #f9f9f9;
+        }
+        .selectable-img-card {
+            border: 2px solid #eaeaea;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            overflow: hidden;
+            background-color: #fff;
+        }
+        .selectable-img-card:hover {
+            border-color: #2e7d32;
+            transform: translateY(-3px);
+            box-shadow: 0 4px 10px rgba(0,0,0,0.08);
+        }
+        .selectable-img-card img {
+            height: 120px;
+            width: 100%;
+            object-fit: cover;
+        }
+        .selectable-img-card .img-label {
+            font-size: 0.85rem;
+            font-weight: 600;
+            text-align: center;
+            padding: 6px;
+            background-color: #fcfcfc;
+            border-top: 1px solid #eaeaea;
+            color: #333;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container-fluid header-container mb-5">
+        <div class="row align-items-center">
+            
+            <div class="col-6 col-md-3 text-start">
+                <a href="/" class="brand-logo">
+                    <img src="{% static 'images/agrinista-logo.png' %}" alt="Agrinista Logo" onerror="this.onerror=null; this.src='https://via.placeholder.com/150x35?text=Agrinista+Logo';">
+                </a>
+            </div>
+
+            <div class="col-6 col-md-9 d-flex justify-content-end align-items-center gap-4">
+                <div class="profile-section">
+                    <i class="bi bi-person-circle profile-icon"></i>
+                    <span class="d-none d-sm-inline">Username</span>
+                </div>
+            </div>
+
+        </div>
+    </div>
+
+    <div class="container">
+        
+        <div class="row">
+            <div class="col-12">
+                <div class="form-welcome-title">
+                    <h2>Add New Market Item</h2>
+                </div>
+            </div>
+        </div>
+
+        <form method="POST" action="">
+            <div class="row g-5 align-items-center justify-content-center">
+                
+                <div class="col-12 col-md-5 text-center">
+                    <div class="image-upload-container">
+                        
+                        <input type="hidden" name="selected_item_image" id="selected_item_image" required>
+                        
+                        <div id="upload-placeholder" class="text-center">
+                            <button type="button" class="btn btn-upload-trigger" data-bs-toggle="modal" data-bs-target="#imageGalleryModal">
+                                Select Image
+                            </button>
+                        </div>
+                        
+                        <img id="image-preview" src="#" alt="Preview" class="w-100 h-100 d-none" style="object-fit: cover; position: absolute; top:0; left:0; cursor:pointer;" data-bs-toggle="modal" data-bs-target="#imageGalleryModal">
+                    </div>
+                </div>
+
+                <div class="col-12 col-md-6">
+                    <div class="row g-4">
+                        
+                        <div class="col-12">
+                            <label class="custom-form-label">Enter Name:</label>
+                            <input type="text" name="item_name" class="form-control custom-input" placeholder="e.g., Tomato" required>
+                        </div>
+
+                        <div class="col-12">
+                            <label class="custom-form-label">Enter Price (₱):</label>
+                            <input type="number" name="item_price" class="form-control custom-input" placeholder="e.g., 140" step="0.01" required>
+                        </div>
+
+                        <div class="col-12">
+                            <label class="custom-form-label d-block mb-2">Select Unit:</label>
+                            <div class="d-flex unit-btn-group" role="group" aria-label="Product Unit Selection">
+                                
+                                <input type="radio" class="btn-check" name="item_unit" id="unit_kilo" value="per kilo" checked required>
+                                <label class="btn btn-outline-success flex-grow-1" for="unit_kilo">Per Kilo</label>
+
+                                <input type="radio" class="btn-check" name="item_unit" id="unit_piece" value="per piece" required>
+                                <label class="btn btn-outline-success flex-grow-1" for="unit_piece">Per Piece</label>
+                                
+                            </div>
+                        </div>
+
+                        <div class="col-12 pt-2">
+                            <button type="submit" class="btn btn-submit-item">
+                                <span class="plus-sign">+</span> Add Item
+                            </button>
+                        </div>
+
+                    </div>
+                </div>
+
+            </div>
+        </form>
+
+    </div>
+
+    <div class="modal fade" id="imageGalleryModal" tabindex="-1" aria-labelledby="imageGalleryModalLabel" aria-hidden="true">
+        <div class="modal-dialog modal-lg modal-dialog-centered modal-dialog-scrollable">
+            <div class="modal-content">
+                
+                <div class="modal-header">
+                    <h5 class="modal-title fw-bold text-dark" id="imageGalleryModalLabel">Select Product Image</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+                
+                <div class="modal-body p-4">
+                    <div class="row g-3">
+                        
+                        <div class="col-6 col-sm-4 col-md-3">
+                            <div class="selectable-img-card" onclick="selectImage('{% static 'images/products/image_ff7ab7.png' %}', 'image_ff7ab7.png')">
+                                <img src="{% static 'images/products/image_ff7ab7.png' %}" alt="Tomato" onerror="this.src='https://images.unsplash.com/photo-1595855759920-86582396756a?w=200&auto=format&fit=crop';">
+                                <div class="img-label">Tomato</div>
+                            </div>
+                        </div>
+
+                        <div class="col-6 col-sm-4 col-md-3">
+                            <div class="selectable-img-card" onclick="selectImage('{% static 'images/products/potato.png' %}', 'potato.png')">
+                                <img src="{% static 'images/products/potato.png' %}" alt="Potato" onerror="this.src='https://images.unsplash.com/photo-1518977676601-b53f82aba655?w=200&auto=format&fit=crop';">
+                                <div class="img-label">Potato</div>
+                            </div>
+                        </div>
+
+                        <div class="col-6 col-sm-4 col-md-3">
+                            <div class="selectable-img-card" onclick="selectImage('{% static 'images/products/cabbage.png' %}', 'cabbage.png')">
+                                <img src="{% static 'images/products/cabbage.png' %}" alt="Cabbage" onerror="this.src='https://images.unsplash.com/photo-1581069729243-7f3e1b7e0996?w=200&auto=format&fit=crop';">
+                                <div class="img-label">Cabbage</div>
+                            </div>
+                        </div>
+
+                        <div class="col-6 col-sm-4 col-md-3">
+                            <div class="selectable-img-card" onclick="selectImage('{% static 'images/products/carrot.png' %}', 'carrot.png')">
+                                <img src="{% static 'images/products/carrot.png' %}" alt="Carrot" onerror="this.src='https://images.unsplash.com/photo-1598170845058-32b9d6a5da37?w=200&auto=format&fit=crop';">
+                                <div class="img-label">Carrot</div>
+                            </div>
+                        </div>
+                        
+                        <div class="col-6 col-sm-4 col-md-3">
+                            <div class="selectable-img-card" onclick="selectImage('{% static 'images/products/image_0062f4.png' %}', 'image_0062f4.png')">
+                                <img src="{% static 'images/products/image_0062f4.png' %}" alt="Eggplant" onerror="this.src='https://images.unsplash.com/photo-1628155930542-3c7a64e2c833?w=200&auto=format&fit=crop';">
+                                <div class="img-label">Eggplant</div>
+                            </div>
+                        </div>
+
+                        <div class="col-6 col-sm-4 col-md-3">
+                            <div class="selectable-img-card" onclick="selectImage('{% static 'images/products/onion.png' %}', 'onion.png')">
+                                <img src="{% static 'images/products/onion.png' %}" alt="Onion" onerror="this.src='https://images.unsplash.com/photo-1618245472861-5944a8024276?w=200&auto=format&fit=crop';">
+                                <div class="img-label">Onion</div>
+                            </div>
+                        </div>
+
+                    </div>
+                </div>
+                
+            </div>
+        </div>
+    </div>
+
+    <script>
+        function selectImage(staticUrl, filename) {
+            const preview = document.getElementById('image-preview');
+            const placeholder = document.getElementById('upload-placeholder');
+            const hiddenInput = document.getElementById('selected_item_image');
+            
+            preview.src = staticUrl;
+            preview.classList.remove('d-none');
+            placeholder.classList.add('d-none');
+            
+            hiddenInput.value = filename;
+            
+            const modalElement = document.getElementById('imageGalleryModal');
+            const modal = bootstrap.Modal.getInstance(modalElement);
+            modal.hide();
+        }
+    </script>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

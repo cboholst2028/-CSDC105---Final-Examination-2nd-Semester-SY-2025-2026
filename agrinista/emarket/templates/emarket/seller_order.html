@@ -1,0 +1,338 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Agrinista E-Market - Orders Dashboard</title>
+    
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+    
+    <style>
+        body {
+            background-color: #fcfcfc;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            margin: 0;
+            padding-bottom: 80px;
+        }
+
+        /* 1. HEADER SECTION */
+        .header-container {
+            padding: 15px 30px;
+            background-color: #ffffff;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.03);
+            border-bottom: 1px solid #eaeaea;
+        }
+
+        .brand-logo {
+            display: inline-block;
+            min-width: 150px; 
+            min-height: 35px;
+        }
+
+        .brand-logo img {
+            height: 35px;
+            width: auto;
+            object-fit: contain;
+        }
+
+        /* Nabago: Profile display para sa Username */
+        .profile-section {
+            font-weight: 600;
+            color: #212529;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-size: 1.1rem;
+            letter-spacing: 0.3px;
+        }
+        
+        .profile-icon {
+            font-size: 2.2rem;
+            color: #000000;
+            line-height: 1;
+        }
+
+        /* 2. DASHBOARD TITLE & ACCENT */
+        .dashboard-welcome-title {
+            border-bottom: 2px solid #000000;
+            padding-bottom: 12px;
+            margin-bottom: 35px;
+        }
+        .dashboard-welcome-title h2 {
+            font-weight: 700;
+            font-size: 1.6rem;
+            color: #111111;
+            margin: 0;
+        }
+
+        /* 3. ANALYTICS CARDS (FLAT DESIGN) */
+        .analytics-card {
+            border: 2px solid #000000;
+            background-color: #ffffff;
+            padding: 20px;
+            border-radius: 0px; 
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            transition: transform 0.2s ease;
+        }
+        .analytics-card:hover {
+            transform: translateY(-3px);
+        }
+        .analytics-info h3 {
+            font-size: 1.8rem;
+            font-weight: 800;
+            margin: 0;
+            color: #000000;
+        }
+        .analytics-info p {
+            font-size: 0.85rem;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            margin: 0;
+            color: #6c757d;
+        }
+        .analytics-icon {
+            font-size: 2.2rem;
+            line-height: 1;
+        }
+
+        .card-pending { border-top: 6px solid #ffc107; }
+        .card-confirmed { border-top: 6px solid #0d6efd; }
+        .card-pickup { border-top: 6px solid #198754; }
+        .card-done { border-top: 6px solid #6c757d; }
+
+        /* 4. SOLID FLAT DESIGN TABLE */
+        .table-container {
+            background-color: #ffffff;
+            margin-top: 10px;
+        }
+
+        .table-tab-header {
+            display: inline-block;
+            border: 2px solid #000000;
+            border-bottom: none;
+            background-color: #ffffff;
+            padding: 10px 45px;
+            font-weight: 700;
+            font-size: 1.1rem;
+            color: #111111;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        .custom-orders-table {
+            border: 2px solid #000000 !important;
+            border-collapse: collapse;
+            width: 100%;
+            margin-bottom: 0;
+        }
+
+        .custom-orders-table thead th {
+            background-color: #ffffff !important;
+            color: #000000 !important;
+            font-weight: 700;
+            text-transform: uppercase;
+            font-size: 0.9rem;
+            letter-spacing: 0.5px;
+            padding: 14px 20px;
+            border: 2px solid #000000 !important;
+            vertical-align: middle;
+        }
+
+        .custom-orders-table tbody td {
+            padding: 14px 20px;
+            font-size: 0.95rem;
+            color: #212529;
+            background-color: #ffffff;
+            border: 2px solid #000000 !important;
+            vertical-align: middle;
+        }
+
+        .custom-orders-table tbody tr:nth-child(even) td {
+            background-color: #fafdfa; 
+        }
+
+        /* 5. SELLER STATUS DROPDOWN */
+        .status-dropdown {
+            border: 2px solid #000000 !important;
+            border-radius: 4px;
+            font-weight: 700;
+            font-size: 0.8rem;
+            padding: 8px 30px 8px 12px;
+            width: 100%;
+            max-width: 220px;
+            cursor: pointer;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+        
+        .status-dropdown:focus {
+            box-shadow: none;
+            border-color: #000000;
+        }
+
+        .status-pending { background-color: #ffc107 !important; color: #000000 !important; }
+        .status-confirmed { background-color: #0d6efd !important; color: #ffffff !important; }
+        .status-pickup { background-color: #198754 !important; color: #ffffff !important; }
+        .status-done { background-color: #6c757d !important; color: #ffffff !important; }
+        .status-unavailable { background-color: #dc3545 !important; color: #ffffff !important; }
+    </style>
+</head>
+<body>
+
+    <div class="container-fluid header-container mb-5">
+        <div class="row align-items-center">
+            <div class="col-6 col-md-3 text-start">
+                <a href="/" class="brand-logo">
+                    <img src="{% static 'images/agrinista-logo.png' %}" alt="Agrinista Logo" onerror="this.onerror=null; this.src='https://via.placeholder.com/150x35?text=Agrinista+Logo';">
+                </a>
+            </div>
+            <div class="col-6 col-md-9 d-flex justify-content-end align-items-center">
+                <div class="profile-section">
+                    <i class="bi bi-person-circle profile-icon"></i>
+                    <span>{% if user.is_authenticated %}{{ user.username }}{% else %}Username{% endif %}</span>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="container">
+        
+        <div class="row">
+            <div class="col-12">
+                <div class="dashboard-welcome-title">
+                    <h2>Customer Orders Management</h2>
+                </div>
+            </div>
+        </div>
+
+        <div class="row g-4 mb-5">
+            <div class="col-6 col-md-3">
+                <div class="analytics-card card-pending">
+                    <div class="analytics-info">
+                        <h3>12</h3>
+                        <p>Pending</p>
+                    </div>
+                    <div class="analytics-icon text-warning">
+                        <i class="bi bi-hourglass-split"></i>
+                    </div>
+                </div>
+            </div>
+            <div class="col-6 col-md-3">
+                <div class="analytics-card card-confirmed">
+                    <div class="analytics-info">
+                        <h3>8</h3>
+                        <p>Confirmed</p>
+                    </div>
+                    <div class="analytics-icon text-primary">
+                        <i class="bi bi-check-circle"></i>
+                    </div>
+                </div>
+            </div>
+            <div class="col-6 col-md-3">
+                <div class="analytics-card card-pickup">
+                    <div class="analytics-info">
+                        <h3>24</h3>
+                        <p>Ready to Pick</p>
+                    </div>
+                    <div class="analytics-icon text-success">
+                        <i class="bi bi-box-seam"></i>
+                    </div>
+                </div>
+            </div>
+            <div class="col-6 col-md-3">
+                <div class="analytics-card card-done">
+                    <div class="analytics-info">
+                        <h3>150</h3>
+                        <p>Completed</p>
+                    </div>
+                    <div class="analytics-icon text-secondary">
+                        <i class="bi bi-bag-check"></i>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="row mt-2">
+            <div class="col-12">
+                
+                <div class="table-tab-header">
+                    <i class="bi bi-list-ul me-1"></i> Orders List
+                </div>
+
+                <div class="table-responsive table-container">
+                    <table class="table custom-orders-table">
+                        <thead>
+                            <tr>
+                                <th scope="col" style="width: 20%;"><i class="bi bi-person me-1"></i> Username</th>
+                                <th scope="col" style="width: 25%;"><i class="bi bi-cart4 me-1"></i> Product Name</th>
+                                <th scope="col" style="width: 15%;"><i class="bi bi-calculator me-1"></i> Quantity</th>
+                                <th scope="col" style="width: 20%;"><i class="bi bi-calendar-event me-1"></i> Pickup Time</th>
+                                <th scope="col" style="width: 20%;"><i class="bi bi-gear me-1"></i> Action / Status</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            {% for order in orders %}
+                            <tr>
+                                <td class="fw-semibold">{{ order.user.username }}</td>
+                                <td>{{ order.product_name }}</td>
+                                <td>{{ order.quantity }} {{ order.unit }}</td>
+                                <td><i class="bi bi-clock me-1"></i> {{ order.pickup_time|date:"Y-m-d H:i" }}</td>
+                                <td>
+                                    <form method="POST" action="{% url 'update_order_status' order.id %}" class="d-flex align-items-center gap-2">
+                                        {% csrf_token %}
+                                        <select name="order_status" class="form-select status-dropdown status-{{ order.status|lower }}" onchange="updateDropdownColor(this); this.form.submit();">
+                                            <option value="pending" {% if order.status == 'pending' %}selected{% endif %} class="bg-white text-dark">Pending</option>
+                                            <option value="confirmed" {% if order.status == 'confirmed' %}selected{% endif %} class="bg-white text-dark">Confirmed</option>
+                                            <option value="pickup" {% if order.status == 'pickup' %}selected{% endif %} class="bg-white text-dark">Ready for Pick-up</option>
+                                            <option value="done" {% if order.status == 'done' %}selected{% endif %} class="bg-white text-dark">Done</option>
+                                            <option value="unavailable" {% if order.status == 'unavailable' %}selected{% endif %} class="bg-white text-dark">Not Available</option>
+                                        </select>
+                                    </form>
+                                </td>
+                            </tr>
+                            {% empty %}
+                            <tr>
+                                <td class="fw-semibold">juan_delacruz</td>
+                                <td>Fresh Tomatoes</td>
+                                <td>3 Kilos</td>
+                                <td><i class="bi bi-clock me-1"></i> 2026-05-20 09:30</td>
+                                <td>
+                                    <select class="form-select status-dropdown status-pending" onchange="updateDropdownColor(this)">
+                                        <option value="pending" selected>Pending</option>
+                                        <option value="confirmed">Confirmed</option>
+                                        <option value="pickup">Ready for Pick-up</option>
+                                        <option value="done">Done</option>
+                                        <option value="unavailable">Not Available</option>
+                                    </select>
+                                </td>
+                            </tr>
+                            {% endfor %}
+                        </tbody>
+                    </table>
+                </div>
+
+            </div>
+        </div>
+
+    </div>
+
+    <script>
+        function updateDropdownColor(selectElement) {
+            selectElement.classList.remove('status-pending', 'status-confirmed', 'status-pickup', 'status-done', 'status-unavailable');
+            const selectedValue = selectElement.value;
+            
+            if (selectedValue === 'pending') selectElement.classList.add('status-pending');
+            else if (selectedValue === 'confirmed') selectElement.classList.add('status-confirmed');
+            else if (selectedValue === 'pickup') selectElement.classList.add('status-pickup');
+            else if (selectedValue === 'done') selectElement.classList.add('status-done');
+            else if (selectedValue === 'unavailable') selectElement.classList.add('status-unavailable');
+        }
+    </script>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

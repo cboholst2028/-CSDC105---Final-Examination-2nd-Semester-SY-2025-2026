@@ -1,0 +1,313 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Agrinista E-Market - Product Detail</title>
+    
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+    
+    <style>
+        body {
+            background-color: #f8f9fa;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            margin: 0;
+            padding-bottom: 60px;
+        }
+
+        /* HEADER BRANDING */
+        .header-container {
+            padding: 15px 30px;
+            background-color: #ffffff;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.03);
+        }
+
+        .brand-logo {
+            max-height: 75px;
+            width: auto;
+            object-fit: contain;
+            display: inline-block;
+        }
+
+        .cart-title-area {
+            color: #1c5c34;
+            font-size: 1.5rem;
+            font-weight: 700;
+        }
+
+        .profile-section {
+            font-weight: 500;
+            color: #333333;
+        }
+        .profile-icon {
+            font-size: 2.2rem;
+            color: #000000;
+        }
+
+        /* PRODUCT DETAIL CARD */
+        .product-wrapper-card {
+            background-color: #ffffff;
+            border: none;
+            border-radius: 16px;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.02);
+        }
+
+        .product-img-frame {
+            border: 1px solid #e0e0e0;
+            padding: 12px;
+            background-color: #ffffff;
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            min-height: 320px;
+        }
+
+        .product-main-img {
+            max-width: 100%;
+            height: auto;
+            max-height: 300px;
+            object-fit: contain;
+        }
+
+        /* CSS Image Fallback Box */
+        .image-placeholder-box {
+            width: 100%;
+            height: 280px;
+            background-color: #f8f9fa;
+            border: 2px dashed #ced4da;
+            border-radius: 8px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            color: #6c757d;
+        }
+
+        .detail-vendor {
+            font-size: 1.05rem;
+            color: #6c757d;
+            margin-bottom: 5px;
+        }
+
+        .detail-title {
+            font-weight: 700;
+            font-size: 2.2rem;
+            color: #212529;
+            margin-bottom: 10px;
+        }
+
+        .detail-price {
+            font-size: 1.6rem;
+            font-weight: 600;
+            color: #1c5c34;
+            margin-bottom: 25px;
+        }
+
+        /* CONTROLS (QUANTITY) */
+        .control-label {
+            font-size: 0.95rem;
+            font-weight: 600;
+            color: #495057;
+            margin-bottom: 6px;
+        }
+
+        .quantity-control-group {
+            max-width: 160px;
+            border: 1px solid #ced4da;
+            border-radius: 20px;
+            overflow: hidden;
+            background-color: #ffffff;
+        }
+        .quantity-control-group .btn {
+            border: none;
+            background: transparent;
+            padding: 8px 16px;
+            font-weight: bold;
+            color: #495057;
+        }
+        .quantity-control-group .btn:hover {
+            background-color: #f1f3f5;
+        }
+        .quantity-control-group input {
+            border: none;
+            text-align: center;
+            font-weight: 600;
+            width: 60px;
+            background: transparent;
+        }
+        .quantity-control-group input:focus {
+            outline: none;
+        }
+
+        /* ACTION BUTTON STYLE */
+        .btn-order-submit {
+            background-color: #cda93c; /* Agrinista Gold */
+            color: #ffffff;
+            font-weight: 600;
+            font-size: 1.1rem;
+            border: none;
+            border-radius: 25px;
+            padding: 12px 40px;
+            transition: all 0.2s ease;
+        }
+        .btn-order-submit:hover {
+            background-color: #b39230;
+            color: #ffffff;
+            transform: translateY(-1px);
+        }
+
+        .btn-back-to-shop {
+            color: #1c5c34;
+            text-decoration: none;
+            font-weight: 500;
+            display: inline-flex;
+            align-items: center;
+            gap: 5px;
+        }
+        .btn-back-to-shop:hover {
+            text-decoration: underline;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container-fluid header-container mb-4">
+        <div class="row align-items-center">
+            
+            <div class="col-6 col-md-3 text-start">
+                <a href="/" class="text-decoration-none">
+                    <img src="{% static 'images/agrinista-logo.png' %}" alt="Agrinista E-Market" class="brand-logo" id="main-brand-logo">
+                </a>
+            </div>
+
+            <div class="col-md-6 d-none d-md-block text-center">
+                <span class="cart-title-area"><i class="bi bi-cart3 me-2"></i>Product Details</span>
+            </div>
+
+            <div class="col-6 col-md-3 text-end">
+                <div class="d-flex align-items-center justify-content-end gap-2 profile-section">
+                    <i class="bi bi-person-circle profile-icon"></i>
+                    <span class="d-none d-sm-inline">Username</span>
+                </div>
+            </div>
+
+        </div>
+    </div>
+
+    <div class="container mt-5">
+        <div class="row justify-content-center">
+            <div class="col-12 col-lg-10">
+                
+                <div class="card product-wrapper-card p-4 p-md-5">
+                    <div class="row g-5 align-items-center" id="product-container" data-unit-type="kilo">
+                        
+                        <div class="col-12 col-md-5">
+                            <div class="product-img-frame shadow-sm" id="image-frame-container">
+                                <img src="{% static 'images/tomato.jpg' %}" alt="Tomato" class="product-main-img" id="product-image" onerror="handleProductImageError()">
+                            </div>
+                        </div>
+
+                        <div class="col-12 col-md-7">
+                            <div class="detail-vendor">Vendor: <span class="fw-semibold text-dark">Peter</span></div>
+                            <h2 class="detail-title">Product: Tomato</h2>
+                            <div class="detail-price">Price: ₱50 / Kilo</div>
+                            
+                            <hr class="my-4" style="color: #e0e0e0; opacity: 0.6;">
+
+                            <div class="row g-3 mb-4">
+                                <div class="col-12">
+                                    <label class="control-label">
+                                        <i class="bi bi-bag-plus me-1 text-success"></i> Quantity
+                                    </label>
+                                    <div class="d-flex align-items-center quantity-control-group">
+                                        <button class="btn" type="button" onclick="modifyQuantityCount(-1)">-</button>
+                                        <input type="text" id="product-qty-input" value="1" readonly>
+                                        <button class="btn" type="button" onclick="modifyQuantityCount(1)">+</button>
+                                    </div>
+                                    <span class="text-muted small ps-2 mt-1 d-block">per kilo</span>
+                                </div>
+                            </div>
+
+                            <div class="d-grid d-sm-flex gap-3 pt-2">
+                                <button class="btn btn-order-submit shadow-sm" type="button" onclick="executeOrderPipeline()">
+                                    Add to Cart <i class="bi bi-cart-plus ms-1"></i>
+                                </button>
+                            </div>
+                        </div>
+
+                    </div>
+
+                    <div class="mt-5 border-top pt-3 text-start">
+                        <a href="{% url 'customer' %}">
+                            <i class="bi bi-arrow-left"></i> Back to Shopping
+                        </a>
+                    </div>
+
+                </div>
+
+            </div>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+
+    <script>
+        /* FALLBACK UTILITIES */
+        function handleProductImageError() {
+            const container = document.getElementById('image-frame-container');
+            container.innerHTML = `
+                <div class="image-placeholder-box">
+                    <i class="bi bi-image text-muted mb-2" style="font-size: 2.5rem;"></i>
+                    <span class="fw-medium">Tomato Image</span>
+                </div>
+            `;
+        }
+
+        /* QUANTITY FRACTION CALCULATION ALGORITHM */
+        function translateToFractionExpression(value) {
+            if (value <= 0) return "0";
+            
+            let wholeNumber = Math.floor(value);
+            let decimalPart = value - wholeNumber;
+            let fractionRepresentation = "";
+
+            if (decimalPart === 0.25) fractionRepresentation = "1/4";
+            else if (decimalPart === 0.5) fractionRepresentation = "1/2";
+            else if (decimalPart === 0.75) fractionRepresentation = "3/4";
+
+            if (wholeNumber > 0) {
+                return fractionRepresentation ? `${wholeNumber} ${fractionRepresentation}` : `${wholeNumber}`;
+            } else {
+                return fractionRepresentation ? fractionRepresentation : "0";
+            }
+        }
+
+        let processingQuantity = 1;
+
+        function modifyQuantityCount(adjustmentStep) {
+            const productContext = document.getElementById('product-container');
+            const unitMetricSystem = productContext.getAttribute('data-unit-type');
+            const visualInputField = document.getElementById('product-qty-input');
+
+            if (unitMetricSystem === 'kilo') {
+                processingQuantity += (adjustmentStep * 0.25);
+                if (processingQuantity < 0.25) processingQuantity = 0.25;
+                visualInputField.value = translateToFractionExpression(processingQuantity);
+            } else {
+                processingQuantity += adjustmentStep;
+                if (processingQuantity < 1) processingQuantity = 1;
+                visualInputField.value = processingQuantity;
+            }
+        }
+
+        /* PIPELINE ENGINE */
+        function executeOrderPipeline() {
+            const finalizedQuantity = document.getElementById('product-qty-input').value;
+            alert(`Product added to cart successfully!\nQuantity: ${finalizedQuantity}`);
+        }
+    </script>
+</body>
+</html>
